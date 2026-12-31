@@ -1,0 +1,186 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --color-obsidian: #0B0B0C;
+  --color-charcoal: #16161A;
+  --color-charcoal-elevated: #1D1D23;
+  --color-gold: #D4AF37;
+  --color-gold-soft: #E5C76B;
+  --color-ivory: #F8F8F8;
+  --color-emerald-verified: #10B981;
+}
+
+@layer base {
+  html {
+    background-color: #0B0B0C;
+    color: #F8F8F8;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #0B0B0C;
+    color: #F8F8F8;
+    overflow-x: hidden;
+  }
+
+  *:focus-visible {
+    outline: 2px solid #D4AF37;
+    outline-offset: 2px;
+  }
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle champagne gold shimmer */
+@keyframes goldShimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.gold-shimmer-text {
+  background: linear-gradient(
+    90deg,
+    #B89228 0%,
+    #F3DC8B 35%,
+    #D4AF37 55%,
+    #B89228 100%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: goldShimmer 5.5s linear infinite;
+}
+
+.gold-shimmer-line {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(212, 175, 55, 0.25) 20%,
+    rgba(243, 220, 139, 0.9) 50%,
+    rgba(212, 175, 55, 0.25) 80%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  animation: goldShimmer 4.5s ease-in-out infinite;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-out both;
+}
+
+@keyframes shakeError {
+  0%, 100% { transform: translateX(0); }
+  18% { transform: translateX(-8px); }
+  36% { transform: translateX(8px); }
+  54% { transform: translateX(-6px); }
+  72% { transform: translateX(5px); }
+  88% { transform: translateX(-2px); }
+}
+
+.animate-shake {
+  animation: shakeError 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+@keyframes goldGlow {
+  0% {
+    box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.0);
+    border-color: rgba(212, 175, 55, 0.3);
+  }
+  45% {
+    box-shadow: 0 0 42px 8px rgba(212, 175, 55, 0.38);
+    border-color: rgba(243, 220, 139, 0.95);
+  }
+  100% {
+    box-shadow: 0 0 18px 0 rgba(212, 175, 55, 0.18);
+    border-color: rgba(212, 175, 55, 0.65);
+  }
+}
+
+.animate-gold-glow {
+  animation: goldGlow 0.95s ease-out both;
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+    opacity: 0.6;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.animate-slide-in-right {
+  animation: slideInRight 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Custom dark scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0B0B0C;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #27272D;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #D4AF37;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gold-shimmer-text,
+  .gold-shimmer-line,
+  .animate-fade-in-up,
+  .animate-fade-in,
+  .animate-shake,
+  .animate-gold-glow,
+  .animate-slide-in-right {
+    animation: none !important;
+  }
+}

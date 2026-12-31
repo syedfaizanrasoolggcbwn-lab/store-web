@@ -1,0 +1,6 @@
+{
+  "name": "ALSYED COLLECTION by Syed Zia",
+  "description": "Pakistani luxury fashion, handcrafted footwear, and bespoke shoe care storefront with an integrated Brand Command Center and AI Order Concierge.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
